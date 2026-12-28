@@ -28,13 +28,35 @@ DeI without the mod, on the same saves, with a save and reload in the middle. Th
 - v0.3e: Julii Grand Campaign (DeI + 1.3.6 beta, 3 end turns, and 5 with a reload): 207 s without, 160 s with.
   A late campaign with many armies (DeI 1.3.5 with another submod, 4 end turns with a reload): 550 s without, 449 s
   with.
-- DeI's scripts alone: about 12 s per end turn without the mod and 5.5 s with it in early turns; 35-49 s without and
-  13-20 s with it in the late campaign.
 - For comparison, Rome II without mods (Julii, turns 3-8): end turns of 15-23 s, of which the game's own scripts take
   under 2 s. DeI without this mod on the same turns: 31-50 s. The rest is the game's own AI and engine work.
 - Earlier versions (same code without the `fast_campaign_target` line): Arverni, Roxolani, Imperator Augustus,
   late-campaign turns 29-39 and 117-120, and together with DeI Population & Supply UI.
 - Not tested: multiplayer, hotseat, frame rate during end turn.
+
+### Per end turn
+**Grand Campaign, Julii, turns 3-8** (DeI with the 1.3.6 beta; save and reload after end turn 2):
+
+| End turn | DeI scripts without the mod | DeI scripts with the mod | Whole end turn without | Whole end turn with |
+|---|---|---|---|---|
+| 1 (save made without the mod) | 17.5 s | 17.3 s | 40 s | 37 s |
+| 2 | 12.1 s | 5.4 s | 33 s | 25 s |
+| 3 (first after a reload) | 19.1 s | 7.4 s | 44 s | 29 s |
+| 4 | 13.4 s | 5.7 s | 52 s | 42 s |
+| 5 | 14.3 s | 6.1 s | 38 s | 27 s |
+| **Total** | **76.4 s** | **41.9 s** | **207 s** | **160 s** |
+
+**A late campaign, turn 117, many armies** (DeI 1.3.5 with another submod; save and reload after end turn 2):
+
+| End turn | DeI scripts without the mod | DeI scripts with the mod | Whole end turn without | Whole end turn with |
+|---|---|---|---|---|
+| 1 (save made without the mod) | 47.6 s | 44.3 s | 117 s | 109 s |
+| 2 | 39.8 s | 16.6 s | 156 s | 126 s |
+| 3 (first after a reload) | 48.6 s | 20.1 s | 157 s | 121 s |
+| 4 | 35.5 s | 13.2 s | 120 s | 92 s |
+
+End turn 1 is not faster because that save was made without the mod. Script times in the late campaign were measured
+with v0.3d (same script work as v0.3e).
 
 ## Requirements and load order
 - Divide et Impera (Part 1, 2 and 3). The DeI 1.3.6 Public Beta is optional.
