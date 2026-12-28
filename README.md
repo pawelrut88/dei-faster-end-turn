@@ -28,6 +28,10 @@ DeI without the mod, on the same saves, with a save and reload in the middle. Th
 - v0.3e: Julii Grand Campaign (DeI + 1.3.6 beta, 3 end turns, and 5 with a reload): 207 s without, 160 s with.
   A late campaign with many armies (DeI 1.3.5 with another submod, 4 end turns with a reload): 550 s without, 449 s
   with.
+- DeI's scripts alone: about 12 s per end turn without the mod and 5.5 s with it in early turns; 35-49 s without and
+  13-20 s with it in the late campaign.
+- For comparison, Rome II without mods (Julii, turns 3-8): end turns of 15-23 s, of which the game's own scripts take
+  under 2 s. DeI without this mod on the same turns: 31-50 s. The rest is the game's own AI and engine work.
 - Earlier versions (same code without the `fast_campaign_target` line): Arverni, Roxolani, Imperator Augustus,
   late-campaign turns 29-39 and 117-120, and together with DeI Population & Supply UI.
 - Not tested: multiplayer, hotseat, frame rate during end turn.
