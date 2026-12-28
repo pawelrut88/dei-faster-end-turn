@@ -4,7 +4,7 @@ A submod for Divide et Impera (Total War: Rome II). It makes DeI's end turn shor
 It also has a small Lua API, so other submods can read DeI's supply and population numbers without replacing DeI's
 files.
 
-**Download:** Steam Workshop (link added when the page is up), or [Releases](../../releases):
+**Download:** [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865421052), or [Releases](../../releases):
 `@@@@@@PAW_dei_supply_pop.pack`. Put it in the game's `data` folder, or subscribe on Steam, and enable it in the
 launcher.
 
