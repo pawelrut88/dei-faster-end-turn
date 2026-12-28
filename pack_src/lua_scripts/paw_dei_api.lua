@@ -1,12 +1,12 @@
 -- @@@@@@PAW_dei_supply_pop: API for submods that want DeI's supply and population numbers without replacing DeI's
--- files (dei-script-speed project, API_SKETCH.md). api_version 1.
+-- files. api_version 1. Guide: https://github.com/pawelrut88/dei-faster-end-turn/blob/main/API.md
 --
 -- Reads and previews call DeI's own functions and tables; events fire after DeI's work is done; nothing here changes a
--- DeI result unless a submod registers a modifier (none exist in api_version 1, see the end of API_SKETCH.md).
+-- DeI result unless a submod registers a modifier (none exist in api_version 1, see the end of API.md).
 -- Loaded by lua_scripts/paw_dei_supply_pop.lua. The game interface wrapper there calls P.on_apply / P.on_remove.
 --
--- Submods start from one of the reserved files lua_scripts/paw_dsp_addon_01.lua ... _20.lua (owners in the hub's
--- packs/PACK_REGISTER.md, "Reserved file slots"); they are required once, when this file loads. An add-on must not
+-- Submods start from one of the reserved files lua_scripts/paw_dsp_addon_01.lua ... _20.lua (owners and how to claim
+-- one: https://github.com/pawelrut88/dei-faster-end-turn/blob/main/ADDON_SLOTS.md); required once, when this file loads. An add-on must not
 -- touch DeI at load time: start from D.on("loaded", fn).
 -- Ids (cqi) are strings: Lua numbers are 32-bit floats in game.
 
@@ -115,11 +115,11 @@ end
 
 ---------------------------------------------------------------------------------------------------------------------
 -- army supply state: the last supply bundle DeI applied to a force in the player's passes. Same rule as the
--- population-supply mod had in its copy of DeI's files (SupplyApplyArmyState / SupplyForgetArmyState, 2026-12):
+-- DeI Population & Supply UI mod had in its copy of DeI's files (SupplyApplyArmyState / SupplyForgetArmyState, 2026-12):
 -- recorded during the human faction's supply passes (turn start/end), army selection and after battles, cleared at
 -- the human turn-start (consumption) pass, forgotten when DeI removes it after a battle or when a fleet leaves port.
--- STATE = the supply bundles population-supply's window knows (its BUNDLE_LEVEL list, generated from DeI's effect
--- data; copied 2026-12-25 from population-supply popsupply_ui.lua).
+-- STATE = the supply bundles DeI Population & Supply UI's window knows (its BUNDLE_LEVEL list, generated from DeI's effect
+-- data; copied 2026-12-25 from that mod's popsupply_ui.lua).
 local STATE = {}
 for _, k in ipairs({
   "Allied_Supply", "Army_from_Fleet_Supply", "Baggage_Train_Summer", "Baggage_Train_Supply_Line_1",
@@ -260,7 +260,7 @@ end
 -- NEXT turn's growth for a region, on demand: DeI's own RegionPopGrowth runs with SetRegionPop caught and the
 -- region's flags put back, so nothing in the game changes. new = what DeI would set; old = now.
 -- ui = DeI's growth tooltip numbers (UIRegionPopGrowth into UI_data_table, restored afterwards).
--- factors = per class, in the order population-supply uses; foreign_army, looted, occupied and difficulty are DeI's
+-- factors = per class, in the order DeI Population & Supply UI uses; foreign_army, looted, occupied and difficulty are DeI's
 -- population_modifier values for the flags RegionPopGrowth found (they are not in DeI's tooltip).
 local FACTORS = {
   {"base", "base_growth"}, {"food", "food"}, {"majority_religion", "majority_religion"},

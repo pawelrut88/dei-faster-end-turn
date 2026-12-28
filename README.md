@@ -52,8 +52,8 @@ DeI without the mod, on the same saves, with a save and reload in the middle. Th
 - `pack_src/lua_scripts/supply_system_script_header.lua`: DeI's header plus the one line that loads the module.
 - `tools/build_pack.ps1`: builds the pack from `pack_src` (needs RPFM's `rpfm_cli` and `luac5.1`).
 
-The files in `pack_src` are byte-identical to the released v0.3e pack. Their comments still mention my own project
-notes and test tools, which are not in this repo.
+The files in `pack_src` have the same code as the released v0.3e pack (the compiled Lua is identical). Only some
+comments changed after the release: they now link to this repo instead of my own notes.
 
 ## Building
 Windows PowerShell:

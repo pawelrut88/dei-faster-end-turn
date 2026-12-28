@@ -19,10 +19,10 @@
 -- Rome II's MILITARY_FORCE::remove_effect_bundle (FUN_10859600) always rebuilds the force's effect list, its scoped
 -- effects and the faction's economics (FUN_107c63b0 = refresh_consistent_economics_data), whether or not the bundle
 -- was there (Attila checks first; Rome II doesn't). Skipping every call for a force dropped that refresh and changed a
--- treasury on the user's Roma save (+67, dei-script-speed NOTES "Diagnostic of the Roma +67"). The refreshes clear
+-- treasury on a late-campaign test save (+67). The refreshes clear
 -- and rebuild from the current state, so back-to-back calls with no state change between give the same result as one:
 -- v0.3d makes the FIRST removal of every swept list a real call and skips only the rest (same for region sweeps).
--- Proven identical to DeI in game as the test prototype tools\dss_fast.lua (dei-script-speed project, 2026-11-12).
+-- Proven identical to DeI in game as a test prototype (2026-11-12). Source: https://github.com/pawelrut88/dei-faster-end-turn
 -- PAW_DEI_SUPPLY_POP.status and .stats() report what happened.
 
 local P = PAW_DEI_SUPPLY_POP
@@ -30,7 +30,7 @@ if P then return P end
 P = {version = "0.3e", active = false, status = "loaded, waiting for the campaign"}
 -- v0.3e (2026-12-27): the engine's own setting fast_campaign_target (ms of AI work per drawn frame during AI turns,
 -- default 30; engine FUN_106c4990 / FUN_106c9870) is set to 200 through the game's Lua global CliExecute, which runs
--- a user.script.txt command. Tested in game (dei-script-speed NOTES 2026-12-27): end turns 5-6% shorter, state
+-- a user.script.txt command. Tested in game (2026-12-27): end turns 5-6% shorter, state
 -- identical to the default every turn. It overrides a fast_campaign_target line in the player's user.script.txt.
 P.fast_campaign_target = 200
 P.fct_status = "not set yet"
