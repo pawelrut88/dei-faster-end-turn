@@ -58,6 +58,34 @@ DeI without the mod, on the same saves, with a save and reload in the middle. Th
 End turn 1 is not faster because that save was made without the mod. Script times in the late campaign were measured
 with v0.3d (same script work as v0.3e).
 
+### Long campaigns
+
+**Long campaign, plain DeI, Ebdani, turns 12-102 (DeI with the 1.3.6 beta and a bug-fix submod, with this mod; the player faction was made strong from turn 22 so it would survive). Not measured without the mod.**
+
+| Turn | Characters | Armies | Whole end turn (average) | DeI scripts |
+|---|---|---|---|---|
+| 12 | 781 | 370 | 26 s | 5-7 s |
+| 22 | 802 | 391 | 28 s | 6.5-9 s |
+| 32 | 841 | 400 | 33 s | 7-10 s |
+| 42 | 855 | 393 | 33 s | 7-10 s |
+| 52 | 837 | 379 | 34.5 s | 7.5-15 s |
+| 62 | 849 | 384 | 35 s | 7-27 s (one 56 s turn) |
+| 72-102 | 808-840 | 359-377 | 34 s | 7-11 s |
+
+End turns grow from about 26 s to about 34 s by turn 30-40 and then stay flat: DeI's army limits keep the number of characters and armies steady. Script time stays at 7-10 s with the mod; the extra seconds are the game's own AI.
+
+**Long campaign with many more armies, turns 1-117 (DeI 1.3.5 with another submod that triples army limits), without this mod:**
+
+| Turn | Characters | Armies | Whole end turn (2 turns) | DeI scripts |
+|---|---|---|---|---|
+| 1 | ~680 | ~320 | 59 / 42 s | ~17 s |
+| 29 | ~970 | ~470 | 65 / 61 s | ~28 s |
+| 57 | ~1,090 | ~525 | 79 / 96 s | ~37 s |
+| 85 | ~1,110 | ~535 | 100 / 86 s | ~41 s |
+| 117 | ~1,170 | ~575 | 115 / 155 s | ~49 s |
+
+With this mod at turn 117 (the late campaign table above): DeI's scripts take 13-20 s instead of 35-49 s. DeI's supply work grows with armies x regions, so the mod saves the most in big campaigns.
+
 ## Requirements and load order
 - Divide et Impera (Part 1, 2 and 3). The DeI 1.3.6 Public Beta is optional.
 - Put this mod above Divide et Impera, and above the 1.3.6 beta if you use it.
