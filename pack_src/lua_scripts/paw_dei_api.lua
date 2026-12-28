@@ -32,16 +32,29 @@ function D.on(name, fn, owner)
 end
 function D.off(name, fn)
   local l = L[name]; if not l then return end
-  for i = #l, 1, -1 do if l[i].fn == fn then table.remove(l, i) end end
+  for i = #l, 1, -1 do if l[i].fn == fn then l[i].off = true; table.remove(l, i) end end
   if #l == 0 then L[name] = nil end
 end
+-- v0.3f: calls a copy of the list, so a listener may call D.on / D.off while the event runs; one removed during the
+-- event is not called any more.
 local function fire(name, a, b)
   local l = L[name]
   if not l then return end
-  for i = 1, #l do
-    local ok, e = pcall(l[i].fn, a, b)
-    if not ok then note_error(name .. " listener " .. tostring(l[i].owner or i), e) end
+  local snap = {}
+  for i = 1, #l do snap[i] = l[i] end
+  for i = 1, #snap do
+    local e = snap[i]
+    if not e.off then
+      local ok, err = pcall(e.fn, a, b)
+      if not ok then note_error(name .. " listener " .. tostring(e.owner or i), err) end
+    end
   end
+end
+-- v0.3f: puts the wrapper's state back also when DeI's function raises an error, then raises it again unchanged
+local function finish(restore, ok, ...)
+  restore()
+  if not ok then error((...), 0) end
+  return ...
 end
 
 ---------------------------------------------------------------------------------------------------------------------
@@ -233,7 +246,8 @@ function D.supply.fleet_can_supply(cqi_or_char)
   local ch = char_of(cqi_or_char)
   if not (f and list and ch) then return nil end
   local ok, r = pcall(f, ch, list)
-  return ok and r or nil
+  if not ok then return nil end
+  return r and true or false   -- v0.3f: false (cannot supply) is no longer turned into nil (unknown)
 end
 
 -- DeI's allied and enemy faction keys for a faction (SupplyGetFactionTreaties)
@@ -380,15 +394,16 @@ local function install()
       if human and consumption then army = {} end
       local prev = recording
       recording = human
-      local function done(...)
+      local function done(ok, ...)
         recording = prev
+        if not ok then error((...), 0) end
         if L.supply_faction_done then
-          local ok, n = pcall(function() return context:faction():name() end)
-          if ok then fire("supply_faction_done", n) end
+          local okn, n = pcall(function() return context:faction():name() end)
+          if okn then fire("supply_faction_done", n) end
         end
         return ...
       end
-      return done(o_start(context, consumption, production))
+      return done(pcall(o_start, context, consumption, production))
     end
   end
   local o_sel = rawget(sup, "SupplyOnCharSelected")
@@ -398,8 +413,7 @@ local function install()
       pcall(function() human = context:character():faction():is_human() end)
       local prev = recording
       recording = human
-      local function done(...) recording = prev; return ... end
-      return done(o_sel(context, ...))
+      return finish(function() recording = prev end, pcall(o_sel, context, ...))
     end
   end
   local o_bat = rawget(sup, "SupplyCharacterCompletedBattle")
@@ -410,8 +424,7 @@ local function install()
       local prev, prevf = recording, forgetting
       recording = human
       forgetting = human and find("attrition_effects") or nil
-      local function done(...) recording, forgetting = prev, prevf; return ... end
-      return done(o_bat(context, ...))
+      return finish(function() recording, forgetting = prev, prevf end, pcall(o_bat, context, ...))
     end
   end
   local o_rpg = pop and rawget(pop, "RegionPopGrowth")

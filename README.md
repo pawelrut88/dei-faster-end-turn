@@ -106,8 +106,7 @@ With this mod at turn 117 (the late campaign table above): DeI's scripts take 13
 - `pack_src/lua_scripts/supply_system_script_header.lua`: DeI's header plus the one line that loads the module.
 - `tools/build_pack.ps1`: builds the pack from `pack_src` (needs RPFM's `rpfm_cli` and `luac5.1`).
 
-The files in `pack_src` have the same code as the released v0.3e pack (the compiled Lua is identical). Only some
-comments changed after the release: they now link to this repo instead of my own notes.
+This branch holds v0.3f (see CHANGELOG.md), not tested in game yet. The released pack is v0.3e (branch `main`).
 
 ## Building
 Windows PowerShell:

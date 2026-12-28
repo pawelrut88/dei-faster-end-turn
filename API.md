@@ -51,9 +51,10 @@ D.off(event, fn)
 |---|---|---|
 | `loaded` | none | Once each time a campaign is loaded (new or from a save), after the API is active (UICreated / first tick). |
 | `supply_faction_done` | `faction_key` | After DeI's supply pass for a faction (every faction, AI included). |
-| `army_supply_set` | `cqi`, `{bundle, turn}` | When DeI applies a supply state bundle to one of the player's forces (turn passes, army selection, after a battle). |
+| `army_supply_set` | `cqi`, `{bundle, turn}` | After DeI applied a supply state bundle to one of the player's forces (turn passes, army selection, after a battle). |
 | `pop_growth_done` | `region_key`, `{old, new, turn}` | After DeI's real population growth for a region. `old` and `new` are `{upper, middle, lower, foreign}` as lists of 4 numbers. |
 
+A listener may call `D.on` / `D.off` while an event runs; a listener removed during the event isn't called any more.
 An unknown event name raises an error at `D.on`. An error inside your function is caught, logged in `D.errors`, and
 DeI's pass goes on.
 
@@ -68,7 +69,7 @@ D.supply.army(cqi)                 -- {bundle, turn, state_text, region}, or nil
 D.supply.armies()                  -- {[cqi] = {bundle, turn}} for every recorded force
 D.supply.state_keys()              -- set of the bundle keys that count as a supply state
 D.supply.preview(cqi_or_character) -- DeI's supply tooltip data for that general, on demand
-D.supply.fleet_can_supply(cqi)     -- true if the army's own ships can feed it (DeI's Unit_Is_In_Army with supply_ship_list)
+D.supply.fleet_can_supply(cqi)     -- true / false: can the army's own ships feed it (DeI's Unit_Is_In_Army with supply_ship_list); nil if unknown
 ```
 - **`army` / `armies`** record the last supply state bundle that DeI applied to each of the **player's** forces, in the
   player's supply passes, on army selection and after battles. The record is cleared at the player's turn-start

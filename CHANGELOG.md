@@ -3,6 +3,15 @@
 Every version was compared in game against DeI without the mod (same saves, state turn by turn). Only identical
 versions were kept.
 
+## v0.3f (2026-12-28, not tested in game yet)
+- Fixes found in code reviews; DeI's results are not affected:
+  - The supply wrappers put their state back also when DeI's function raises an error (the error is raised again
+    unchanged). Before, an error could leave a stale state behind.
+  - `army_supply_set` fires after the engine applied the bundle, so listeners see the new state.
+  - A listener may call `D.off` (or `D.on`) during an event. Before, removing itself could skip the next listener or
+    raise an error inside DeI's pass.
+  - `D.supply.fleet_can_supply` returns `false` when the army's ships can't feed it (before: `nil`, like "unknown").
+
 ## v0.3e (2026-12-27): pack md5 2B2FD184D02667357675F46D1121E185
 - Sets the engine's `fast_campaign_target` to 200 ms through `CliExecute`. It overrides a `fast_campaign_target` line in
   `user.script.txt`.

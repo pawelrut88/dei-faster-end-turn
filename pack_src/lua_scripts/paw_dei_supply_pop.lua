@@ -27,7 +27,7 @@
 
 local P = PAW_DEI_SUPPLY_POP
 if P then return P end
-P = {version = "0.3e", active = false, status = "loaded, waiting for the campaign"}
+P = {version = "0.3f", active = false, status = "loaded, waiting for the campaign"}
 -- v0.3e (2026-12-27): the engine's own setting fast_campaign_target (ms of AI work per drawn frame during AI turns,
 -- default 30; engine FUN_106c4990 / FUN_106c9870) is set to 200 through the game's Lua global CliExecute, which runs
 -- a user.script.txt command. Tested in game (2026-12-27): end turns 5-6% shorter, state
@@ -201,8 +201,12 @@ local function install()
   local o_apply_f = rawget(idx, "apply_effect_bundle_to_force")
   local o_remove_f = rawget(idx, "remove_effect_bundle_from_force")
 
-  idx.apply_effect_bundle_to_characters_force = function(self, b, cqi, ...)
+  -- v0.3f: the API hears about an apply AFTER the engine call returned, so its listeners see the new state.
+  local function applied(b, cqi, ...)
     local h = P.on_apply; if h then h(b, cqi) end   -- API (paw_dei_api.lua): army supply state
+    return ...
+  end
+  idx.apply_effect_bundle_to_characters_force = function(self, b, cqi, ...)
     if b == LEADER then
       local k = tostring(cqi); ldPresent[k] = true; ldKnown[k] = true
     elseif REG[b] then
@@ -216,7 +220,7 @@ local function install()
       holderFac[k] = (cur and cur.cqi == k and cur.faction) or (pass and pass.faction) or nil
       S.applies = S.applies + 1
     end
-    return o_apply(self, b, cqi, ...)
+    return applied(b, cqi, o_apply(self, b, cqi, ...))
   end
   idx.remove_effect_bundle_from_characters_force = function(self, b, cqi, ...)
     local h = P.on_remove; if h then h(b, cqi) end
@@ -289,13 +293,19 @@ local function install()
     return true
   end
 
+  -- v0.3f: the context (pass, cur) is put back also when DeI's function raises an error; the error is raised again
+  -- unchanged (same message). Before, an error left a stale context behind.
+  local function finish(restore, ok, ...)
+    restore()
+    if not ok then error((...), 0) end
+    return ...
+  end
   local function pass_wrap(orig, faction_of)
     return function(context, ...)
       local prev = pass
       local ok, fname = pcall(faction_of, context)
       pass = {faction = ok and fname or nil}
-      local function done(...) pass = prev; return ... end
-      return done(orig(context, ...))
+      return finish(function() pass = prev end, pcall(orig, context, ...))
     end
   end
 
@@ -306,8 +316,7 @@ local function install()
     local prev = cur
     local ok, k, fname = pcall(function() return tostring(char:cqi()), char:faction():name() end)
     cur = ok and {cqi = k, faction = fname, char = char} or nil
-    local function done(...) cur = prev; return ... end
-    return done(o_gc(char, ...))
+    return finish(function() cur = prev end, pcall(o_gc, char, ...))
   end
 
   G.RemoveBundle = function(cqi, list, ...)
