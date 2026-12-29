@@ -3,7 +3,9 @@
 Every version was compared in game against DeI without the mod (same saves, state turn by turn). Only identical
 versions were kept.
 
-## v0.3f (2026-12-28, not tested in game yet)
+## v0.3f (2026-12-29): pack md5 3CF40DE819170E5AB443441A0CBD9E9F
+- Tested in game (Julii GC, DeI + 1.3.6 beta): 3 end turns, and 5 end turns with a reload, identical to DeI; a save
+  played on without the mod and loaded with it again, identical to DeI; forced checks of the four fixes below.
 - Fixes found in code reviews; DeI's results are not affected:
   - The supply wrappers put their state back also when DeI's function raises an error (the error is raised again
     unchanged). Before, an error could leave a stale state behind.

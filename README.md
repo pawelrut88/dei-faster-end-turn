@@ -9,7 +9,7 @@ files.
 launcher.
 
 ## What it does
-- **Supply:** every end turn, DeI's supply script removes up to 71 supply effects from every army of every faction,
+- **Supply:** every end turn, DeI's supply script removes up to 42 supply effects from every army of every faction,
   although an army holds only one or two of them. The mod skips most removals it knows are not needed. The first
   removal of each list per army is always a real call, because the game recalculates the army and its faction's
   economy on that call.
@@ -106,7 +106,7 @@ With this mod at turn 117 (the late campaign table above): DeI's scripts take 13
 - `pack_src/lua_scripts/supply_system_script_header.lua`: DeI's header plus the one line that loads the module.
 - `tools/build_pack.ps1`: builds the pack from `pack_src` (needs RPFM's `rpfm_cli` and `luac5.1`).
 
-This branch holds v0.3f (see CHANGELOG.md), not tested in game yet. The released pack is v0.3e (branch `main`).
+The files in `pack_src` are the released v0.3f pack (see CHANGELOG.md).
 
 ## Building
 Windows PowerShell:
@@ -116,6 +116,9 @@ powershell -File tools\build_pack.ps1 -Rpfm "C:\path\to\rpfm_cli.exe" -Luac "C:\
 It syntax-checks the Lua, writes `build\@@@@@@PAW_dei_supply_pop.pack` and prints its md5. It installs nothing.
 The md5 differs from the release because the pack header holds the build time (a few bytes). The files inside are the
 same.
+
+## Thanks
+Thanks to Litharion for DeI's population and supply system. It's an amazing idea and an amazing piece of work. Thanks also to Magnar and Causeless, who made the population script together with Litharion. Thanks to GooBad/bukowa, who gave me the idea for this mod. I'm only standing on the shoulders of other great modders.
 
 ## Reporting bugs
 Open an issue, or comment on the Steam page, with a screenshot and your mod list. In Lua,
